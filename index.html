@@ -379,24 +379,37 @@
   .payment-top input[type="checkbox"]{flex:none;}
   .pay-in{
     width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:2px; background:var(--white);
-    font-size:.86rem; color:var(--charcoal); font-family:inherit; outline:none;
+    font-size:.88rem; color:var(--charcoal); font-family:inherit; outline:none;
   }
   .pay-in:focus{border-color:var(--gold); background:var(--ivory);}
-  .pay-in.name{font-family:'LXGW WenKai TC','Noto Serif TC',serif; font-weight:700; font-size:1rem; flex:1 1 150px; min-width:120px; width:auto;}
-  .pay-in.role{flex:1 1 140px; min-width:110px; width:auto; font-size:.8rem; color:var(--charcoal-soft);}
-  .pay-del{background:none; border:none; color:var(--charcoal-soft); font-size:.78rem; text-decoration:underline; margin-left:auto; cursor:pointer;}
-  .pay-flag{background:none; border:1px solid var(--line); color:var(--charcoal-soft); font-size:.74rem; padding:4px 9px; border-radius:12px; cursor:pointer;}
-  .payment-card.flagged .pay-flag{border-color:#E3B7B1; background:#FBEAEA; color:var(--xi-red);}
-  .pay-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px 12px; margin-top:12px;}
-  .pay-grid.two{grid-template-columns:repeat(2,1fr);}
+  .pay-in.name{font-family:'LXGW WenKai TC','Noto Serif TC',serif; font-weight:700; font-size:1.02rem; flex:1 1 150px; min-width:120px; width:auto;}
+  .pay-in.role{flex:1 1 130px; min-width:100px; width:auto; font-size:.82rem; color:var(--charcoal-soft);}
+  .pay-eq{display:flex; align-items:flex-end; gap:8px; margin-top:14px; flex-wrap:wrap;}
+  .pay-eq .pay-field{flex:1 1 110px; min-width:100px;}
+  .pay-op{font-size:1.2rem; color:var(--charcoal-soft); padding-bottom:7px; flex:none;}
   .pay-field label{display:block; font-size:.72rem; color:var(--charcoal-soft); margin-bottom:3px;}
-  .pay-field.wide{grid-column:1 / -1;}
-  .pay-in.money{text-align:right; font-family:'Cormorant Garamond', serif; font-weight:700; font-size:1.05rem; color:var(--wine-deep);}
-  .pay-in.money.balance{border-color:var(--gold-soft); background:var(--blush);}
-  .pay-hint{font-size:.72rem; color:var(--charcoal-soft); margin-top:3px;}
+  .pay-in.money{text-align:right; font-family:'Cormorant Garamond', serif; font-weight:700; font-size:1.1rem; color:var(--charcoal);}
+  .pay-in.money.balance{border-color:var(--gold); background:var(--blush); color:var(--wine-deep); font-size:1.25rem;}
+  .pay-chip-row{display:flex; align-items:center; gap:6px 8px; flex-wrap:wrap; margin-top:12px;}
+  .pay-chip-label{font-size:.74rem; color:var(--charcoal-soft); width:64px; flex:none;}
+  .pay-chip{
+    padding:5px 12px; border:1px solid var(--line); background:var(--white); color:var(--charcoal-soft);
+    border-radius:16px; font-size:.82rem; cursor:pointer; font-family:inherit;
+  }
+  .pay-chip:hover{border-color:var(--gold);}
+  .pay-chip.on{background:var(--wine); border-color:var(--wine); color:var(--white);}
+  .pay-chip.add{border-style:dashed;}
+  .pay-chip-in{padding:5px 10px; border:1px solid var(--gold); border-radius:16px; font-size:.82rem; width:130px; outline:none; font-family:inherit;}
+  .pay-more-btn{background:none; border:none; color:var(--charcoal-soft); font-size:.78rem; text-decoration:underline; cursor:pointer; margin-top:12px; padding:0;}
+  .pay-more{display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);}
+  .pay-more.open{display:block;}
+  .pay-more .pay-field{margin-bottom:10px;}
+  .pay-more-actions{display:flex; gap:10px; align-items:center;}
+  .pay-flag{background:none; border:1px solid var(--line); color:var(--charcoal-soft); font-size:.74rem; padding:4px 10px; border-radius:12px; cursor:pointer;}
+  .payment-card.flagged .pay-flag{border-color:#E3B7B1; background:#FBEAEA; color:var(--xi-red);}
+  .pay-del{background:none; border:none; color:var(--charcoal-soft); font-size:.78rem; text-decoration:underline; cursor:pointer; margin-left:auto;}
   .add-pay-row{margin-top:14px;}
   .add-pay-row button{padding:9px 18px; background:var(--wine); color:var(--white); border:none; border-radius:2px; font-size:.85rem; cursor:pointer;}
-  @media (max-width:640px){ .pay-grid{grid-template-columns:1fr 1fr;} .pay-grid .pay-field.wide{grid-column:1 / -1;} }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
@@ -579,9 +592,7 @@
       </div>
       <div id="paymentsCardList"></div>
       <div class="add-pay-row"><button id="addPayBtn">＋ 新增廠商費用</button></div>
-      <datalist id="payMethodList"><option value="現金"></option><option value="刷卡"></option><option value="匯款"></option><option value="現金／匯款"></option></datalist>
-      <datalist id="payWhenList"><option value="需現場結清"></option><option value="婚禮後 7 天內匯款"></option><option value="現場支付或婚禮後 7 天內匯款"></option><option value="待確認"></option></datalist>
-      <p class="save-note">＊所有欄位都可以直接修改，離開欄位就會自動同步到 Google 試算表。新人與顧問都能更新；打勾代表已與該廠商確認金額與付款方式。尾款在你改「總費用」或「已支付訂金」時會自動算好，也可以手動覆蓋。</p>
+      <p class="save-note">＊點一下就能修改，會自動同步到 Google 試算表，新人與顧問都能更新。填好「總費用」和「已付訂金」，尾款會自動算好（也可以直接改尾款）。打勾代表已與該廠商確認。</p>
     </div>
   </section>
 
@@ -1478,20 +1489,56 @@
     postAction({action:'update', sheet:'Payments', id:p.id, fields:fields});
   }
 
-  function payField(labelText, input, wide, hint){
-    var f = document.createElement('div');
-    f.className = 'pay-field' + (wide ? ' wide' : '');
+  var PAY_METHODS = ['現金','刷卡','匯款'];
+  var PAY_WHENS = ['需現場結清','婚禮後 7 天內匯款','待確認'];
+  function payTokens(s){ return toStr(s).split(/[、，,／]/).map(function(x){ return x.trim(); }).filter(Boolean); }
+
+  function payField(labelText, input){
+    var f = document.createElement('div'); f.className = 'pay-field';
     var l = document.createElement('label'); l.textContent = labelText;
     f.appendChild(l); f.appendChild(input);
-    if(hint){ var hh = document.createElement('div'); hh.className = 'pay-hint'; hh.textContent = hint; f.appendChild(hh); }
     return f;
   }
-  function payInput(cls, value, placeholder, onSave, listId){
+  function payInput(cls, value, placeholder, onSave){
     var inp = document.createElement('input');
     inp.type = 'text'; inp.className = 'pay-in ' + cls; inp.value = value; inp.placeholder = placeholder || '';
-    if(listId) inp.setAttribute('list', listId);
     inp.addEventListener('change', function(){ onSave(inp); });
     return inp;
+  }
+  // 多選按鈕：點一下選取／取消，也可以用「＋其他」加自己的選項
+  function payChips(labelText, options, value, onChange){
+    var row = document.createElement('div'); row.className = 'pay-chip-row';
+    var lab = document.createElement('span'); lab.className = 'pay-chip-label'; lab.textContent = labelText; row.appendChild(lab);
+    var selected = payTokens(value);
+    function commit(){ onChange(selected.join('、')); draw(); }
+    function draw(){
+      Array.prototype.slice.call(row.querySelectorAll('.pay-chip,.pay-chip-in')).forEach(function(n){ n.remove(); });
+      var all = options.slice();
+      selected.forEach(function(t){ if(all.indexOf(t) < 0) all.push(t); });
+      all.forEach(function(opt){
+        var b = document.createElement('button'); b.type = 'button';
+        var on = selected.indexOf(opt) >= 0;
+        b.className = 'pay-chip' + (on ? ' on' : ''); b.textContent = opt;
+        b.addEventListener('click', function(){
+          if(selected.indexOf(opt) >= 0) selected = selected.filter(function(x){ return x !== opt; }); else selected.push(opt);
+          commit();
+        });
+        row.appendChild(b);
+      });
+      var add = document.createElement('button'); add.type = 'button'; add.className = 'pay-chip add'; add.textContent = '＋ 其他';
+      add.addEventListener('click', function(){
+        add.style.display = 'none';
+        var inp = document.createElement('input'); inp.type = 'text'; inp.className = 'pay-chip-in'; inp.placeholder = '輸入後按 Enter';
+        var fin = false;
+        function done(){ if(fin) return; fin = true; var v = inp.value.trim().replace(/[、，,]/g,' '); if(v && selected.indexOf(v) < 0){ selected.push(v); commit(); } else draw(); }
+        inp.addEventListener('keydown', function(ev){ if(ev.key === 'Enter'){ ev.preventDefault(); done(); } });
+        inp.addEventListener('blur', done);
+        row.appendChild(inp); inp.focus();
+      });
+      row.appendChild(add);
+    }
+    draw();
+    return row;
   }
 
   function renderPayments(){
@@ -1504,7 +1551,7 @@
       var card = document.createElement('div');
       card.className = 'payment-card' + (p.flag ? ' flagged' : '') + (p.confirmed ? ' confirmed' : '');
 
-      // ---- 第一列：打勾、名稱、角色、標記、刪除 ----
+      // 1. 名稱列
       var top = document.createElement('div'); top.className = 'payment-top';
       var checkbox = document.createElement('input');
       checkbox.type = 'checkbox'; checkbox.checked = p.confirmed; checkbox.title = '已與廠商確認';
@@ -1514,29 +1561,11 @@
         savePay(p, {confirmed: p.confirmed ? 'TRUE' : 'FALSE'});
       });
       top.appendChild(checkbox);
-      top.appendChild(payInput('name', p.name, '項目名稱', function(i){ p.name = i.value.trim(); savePay(p, {name:p.name}); }));
+      top.appendChild(payInput('name', p.name, '項目（例如：新秘）', function(i){ p.name = i.value.trim(); savePay(p, {name:p.name}); }));
       top.appendChild(payInput('role', p.role, '廠商／老師', function(i){ p.role = i.value.trim(); savePay(p, {role:p.role}); }));
-      var flagBtn = document.createElement('button');
-      flagBtn.type = 'button'; flagBtn.className = 'pay-flag'; flagBtn.textContent = p.flag ? '⚑ 需留意' : '⚐ 標記';
-      flagBtn.addEventListener('click', function(){
-        p.flag = !p.flag;
-        card.classList.toggle('flagged', p.flag);
-        flagBtn.textContent = p.flag ? '⚑ 需留意' : '⚐ 標記';
-        savePay(p, {flag: p.flag ? 'TRUE' : 'FALSE'});
-      });
-      top.appendChild(flagBtn);
-      var del = document.createElement('button');
-      del.type = 'button'; del.className = 'pay-del'; del.textContent = '刪除';
-      del.addEventListener('click', function(){
-        if(!window.confirm('確定要刪除「' + (p.name || '這筆') + '」嗎？')) return;
-        state.Payments = state.Payments.filter(function(i){ return i.id !== p.id; });
-        renderPayments();
-        postAction({action:'delete', sheet:'Payments', id:p.id});
-      });
-      top.appendChild(del);
       card.appendChild(top);
 
-      // ---- 金額：總費用、已支付訂金、尾款 ----
+      // 2. 金額：總費用 − 已付訂金 = 尾款
       var balInput;
       function moneyHandler(key){
         return function(inp){
@@ -1545,7 +1574,6 @@
           inp.value = payFmt(p[key]);
           var fields = {}; fields[key === 'total' ? '總費用' : '已支付訂金'] = p[key];
           var nowCalc = payCalcBalance(p);
-          // 尾款原本是空的、或原本就等於自動算出的數字，才會跟著更新；手動改過的尾款不會被蓋掉
           if(nowCalc !== null && (prevBal === null || (prevCalc !== null && prevBal === prevCalc))){
             p.balance = String(nowCalc);
             balInput.value = payFmt(p.balance);
@@ -1554,23 +1582,47 @@
           savePay(p, fields);
         };
       }
-      var money = document.createElement('div'); money.className = 'pay-grid';
-      money.appendChild(payField('總費用（NT$）', payInput('money', payFmt(p.total), '0', moneyHandler('total'))));
-      money.appendChild(payField('已支付訂金（NT$）', payInput('money', payFmt(p.deposit), '0', moneyHandler('deposit'))));
+      var eq = document.createElement('div'); eq.className = 'pay-eq';
+      eq.appendChild(payField('總費用', payInput('money', payFmt(p.total), '0', moneyHandler('total'))));
+      var op1 = document.createElement('span'); op1.className = 'pay-op'; op1.textContent = '−'; eq.appendChild(op1);
+      eq.appendChild(payField('已付訂金', payInput('money', payFmt(p.deposit), '0', moneyHandler('deposit'))));
+      var op2 = document.createElement('span'); op2.className = 'pay-op'; op2.textContent = '＝'; eq.appendChild(op2);
       balInput = payInput('money balance', payFmt(p.balance), '0', function(inp){
         p.balance = payDigits(inp.value); inp.value = payFmt(p.balance);
         savePay(p, {'尾款': p.balance});
       });
-      money.appendChild(payField('尾款（NT$）', balInput));
-      card.appendChild(money);
+      eq.appendChild(payField('尾款（現場需付）', balInput));
+      card.appendChild(eq);
 
-      // ---- 付款方式、付款時點、聯絡、備註 ----
-      var info = document.createElement('div'); info.className = 'pay-grid two';
-      info.appendChild(payField('付款方式', payInput('', p.pay_method, '例如：現金', function(i){ p.pay_method = i.value.trim(); savePay(p, {pay_method:p.pay_method}); }, 'payMethodList')));
-      info.appendChild(payField('付款時點', payInput('', p.when, '例如：需現場結清', function(i){ p.when = i.value.trim(); savePay(p, {when:p.when}); }, 'payWhenList')));
-      info.appendChild(payField('聯絡方式', payInput('', p.contact, '電話或 LINE', function(i){ p.contact = i.value.trim(); savePay(p, {contact:p.contact}); })));
-      info.appendChild(payField('備註', payInput('', p.note, '例如：是否收發票、匯款帳號', function(i){ p.note = i.value.trim(); savePay(p, {note:p.note}); })));
-      card.appendChild(info);
+      // 3. 多選按鈕
+      card.appendChild(payChips('付款方式', PAY_METHODS, p.pay_method, function(v){ p.pay_method = v; savePay(p, {pay_method:v}); }));
+      card.appendChild(payChips('付款時點', PAY_WHENS, p.when, function(v){ p.when = v; savePay(p, {when:v}); }));
+
+      // 4. 其他資訊收合起來（聯絡、備註、標記、刪除）
+      var more = document.createElement('div'); more.className = 'pay-more' + ((p.contact || p.note) ? ' open' : '');
+      more.appendChild(payField('聯絡方式', payInput('', p.contact, '電話或 LINE', function(i){ p.contact = i.value.trim(); savePay(p, {contact:p.contact}); })));
+      more.appendChild(payField('備註', payInput('', p.note, '例如：是否收發票、匯款帳號', function(i){ p.note = i.value.trim(); savePay(p, {note:p.note}); })));
+      var act = document.createElement('div'); act.className = 'pay-more-actions';
+      var flagBtn = document.createElement('button'); flagBtn.type = 'button'; flagBtn.className = 'pay-flag';
+      flagBtn.textContent = p.flag ? '⚑ 需留意' : '⚐ 標記需留意';
+      flagBtn.addEventListener('click', function(){
+        p.flag = !p.flag; card.classList.toggle('flagged', p.flag);
+        flagBtn.textContent = p.flag ? '⚑ 需留意' : '⚐ 標記需留意';
+        savePay(p, {flag: p.flag ? 'TRUE' : 'FALSE'});
+      });
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'pay-del'; del.textContent = '刪除這筆';
+      del.addEventListener('click', function(){
+        if(!window.confirm('確定要刪除「' + (p.name || '這筆') + '」嗎？')) return;
+        state.Payments = state.Payments.filter(function(i){ return i.id !== p.id; });
+        renderPayments();
+        postAction({action:'delete', sheet:'Payments', id:p.id});
+      });
+      act.appendChild(flagBtn); act.appendChild(del); more.appendChild(act);
+      var moreBtn = document.createElement('button'); moreBtn.type = 'button'; moreBtn.className = 'pay-more-btn';
+      function setMoreLabel(){ moreBtn.textContent = more.classList.contains('open') ? '收起 ▲' : '聯絡方式、備註 ▼'; }
+      moreBtn.addEventListener('click', function(){ more.classList.toggle('open'); setMoreLabel(); });
+      setMoreLabel();
+      card.appendChild(moreBtn); card.appendChild(more);
 
       list.appendChild(card);
     });
